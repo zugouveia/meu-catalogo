@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Catálogo</title>
+  <link rel="stylesheet" href="./reset.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <h1>Meu Catálogo</h1>
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" data-kind="hq" role="tab">HQs</button>
+      <button class="tab" data-kind="cd" role="tab">CDs</button>
+      <button class="tab" data-kind="vinyl" role="tab">Vinis</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Buscar por título..." />
+      <button id="btn-new" type="button">+ Novo item</button>
+    </section>
+
+    <p id="status" class="status"></p>
+    <section id="grid" class="grid"></section>
+  </main>
+
+  <dialog id="modal">
+    <form id="item-form" method="dialog">
+      <h2 id="modal-title">Novo item</h2>
+
+      <label>
+        Título *
+        <input name="title" required />
+      </label>
+
+      <label>
+        Ano
+        <input name="year" type="number" min="1900" max="2100" />
+      </label>
+
+      <!-- Campos extras de HQ -->
+      <div id="fields-hq" class="extra-fields">
+        <label>
+          Editora
+          <input name="publisher" placeholder="Ex.: Panini, Marvel" />
+        </label>
+        <label>
+          Edição / Volume
+          <input name="issue_number" placeholder="Ex.: 001, Vol. 2" />
+        </label>
+        <label>
+          Formato
+          <input name="format" placeholder="Ex.: capa_dura, mensal" />
+        </label>
+      </div>
+
+      <!-- Campos extras de CD / Vinil -->
+      <div id="fields-media" class="extra-fields" hidden>
+        <label>
+          Artista
+          <input name="artist" />
+        </label>
+        <label>
+          Álbum
+          <input name="album" />
+        </label>
+        <label>
+          Gravadora / Selo
+          <input name="label" />
+        </label>
+      </div>
+
+      <label>
+        Observações
+        <textarea name="notes" rows="3"></textarea>
+      </label>
+
+      <menu>
+        <button type="button" id="btn-cancel">Cancelar</button>
+        <button type="submit">Salvar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>
